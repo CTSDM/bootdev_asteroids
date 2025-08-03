@@ -47,9 +47,8 @@ def main():
                 return
             for s in shots:
                 if a.collides(s):
-                    print("collisiiiion")
                     s.kill()
-                    a.kill()
+                    a.split()
 
         pygame.display.flip()
 
