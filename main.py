@@ -10,6 +10,11 @@ def main():
     print(f"Screen width: {SCREEN_WIDTH}")
     print(f"Screen height: {SCREEN_HEIGHT}")
 
+    updatable = pygame.sprite.Group()
+    drawable = pygame.sprite.Group()
+
+    player.Player.containers = (updatable, drawable)
+
     clock = pygame.time.Clock()
     ship = player.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     dt = 0
@@ -19,12 +24,16 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
-        ship.draw(screen)
+        # update
+        updatable.update(dt)
+        # draw
+        for item in drawable:
+            item.draw(screen)
+
         pygame.display.flip()
 
-        # update player position
+        # fps limit
         dt = clock.tick(60) / 1000
-        ship.update(dt)
 
 
 if __name__ == "__main__":
