@@ -11,7 +11,7 @@ def main():
     print(f"Screen height: {SCREEN_HEIGHT}")
 
     clock = pygame.time.Clock()
-    my_player = player.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    ship = player.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     dt = 0
 
     while True:
@@ -19,9 +19,12 @@ def main():
             if event.type == pygame.QUIT:
                 return
         screen.fill("black")
-        my_player.draw(screen)
+        ship.draw(screen)
         pygame.display.flip()
+
+        # update player position
         dt = clock.tick(60) / 1000
+        ship.update(dt)
 
 
 if __name__ == "__main__":
