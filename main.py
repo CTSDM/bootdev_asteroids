@@ -21,7 +21,7 @@ def main():
     player.Player.containers = (updatable, drawable)
     asteroidfield.AsteroidField.containers = updatable
     asteroid.Asteroid.containers = (asteroids, updatable, drawable)
-    shot.Shot.containers = (updatable, drawable)
+    shot.Shot.containers = (shots, updatable, drawable)
 
     ship = player.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     field = asteroidfield.AsteroidField()
@@ -40,10 +40,16 @@ def main():
         for item in drawable:
             item.draw(screen)
 
+        # check for asteroids collision with player and shots
         for a in asteroids:
             if a.collides(ship):
                 print("Game over!")
                 return
+            for s in shots:
+                if a.collides(s):
+                    print("collisiiiion")
+                    s.kill()
+                    a.kill()
 
         pygame.display.flip()
 
