@@ -1,6 +1,8 @@
 import pygame
 from constants import *
 import player
+import asteroid
+import asteroidfield
 
 
 def main():
@@ -12,11 +14,16 @@ def main():
 
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
+    asteroids = pygame.sprite.Group()
 
     player.Player.containers = (updatable, drawable)
+    asteroidfield.AsteroidField.containers = updatable
+    asteroid.Asteroid.containers = (asteroids, updatable, drawable)
+
+    ship = player.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+    field = asteroidfield.AsteroidField()
 
     clock = pygame.time.Clock()
-    ship = player.Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
     dt = 0
 
     while True:
